@@ -1,0 +1,83 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model User {
+  id                String         @id @default(uuid())
+  email             String         @unique
+  password          String
+  googleId          String?
+  demoBalance       Float          @default(10000.0)
+  lastReset         DateTime       @default(now())
+  verified          Boolean        @default(false)
+  verificationToken String?
+  resetToken        String?
+  resetTokenExpiry  DateTime?
+  role              String         @default("USER") // USER or ADMIN
+  createdAt         DateTime       @default(now())
+  updatedAt         DateTime       @updatedAt
+  positions         Position[]
+  trades            Trade[]
+  priceAlerts       PriceAlert[]
+  notifications     Notification[]
+}
+
+model Position {
+  id         String   @id @default(uuid())
+  userId     String
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  asset      String   // BTC, ETH, SOL
+  side       String   // BUY or SELL
+  type       String   // MARKET or LIMIT
+  amount     Float
+  entryPrice Float
+  limitPrice Float?
+  stopLoss   Float?
+  takeProfit Float?
+  status     String   @default("OPEN") // OPEN, PENDING, CLOSED
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+}
+
+model Trade {
+  id         String   @id @default(uuid())
+  userId     String
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  asset      String
+  side       String   // BUY or SELL
+  amount     Float
+  entryPrice Float
+  exitPrice  Float
+  pnl        Float
+  type       String   // MARKET or LIMIT
+  closedAt   DateTime @default(now())
+}
+
+model PriceAlert {
+  id          String   @id @default(uuid())
+  userId      String
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  asset       String
+  targetPrice Float
+  direction   String   // ABOVE or BELOW
+  isActive    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+}
+
+model Notification {
+  id        String   @id @default(uuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  message   String
+  type      String   @default("INFO") // INFO, SUCCESS, WARNING, ALERT
+  isRead    Boolean  @default(false)
+  createdAt DateTime @default(now())
+}

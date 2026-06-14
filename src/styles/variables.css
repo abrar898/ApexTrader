@@ -1,0 +1,185 @@
+:root {
+  /* Font Families */
+  --font-sans: 'Outfit', 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: 'Geist Mono', 'SFMono-Regular', Consolas, "Liberation Mono", Menlo, monospace;
+
+  /* Sizing and Spacing */
+  --spacing-xs: 0.25rem;
+  --spacing-sm: 0.5rem;
+  --spacing-md: 1rem;
+  --spacing-lg: 1.5rem;
+  --spacing-xl: 2rem;
+  --spacing-xxl: 3rem;
+  --spacing-xxxl: 4.5rem;
+
+  /* Transitions */
+  --transition-fast: 0.15s ease;
+  --transition-normal: 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+  --transition-slow: 0.5s cubic-bezier(0.25, 0.8, 0.25, 1);
+
+  /* Border Radii */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-full: 9999px;
+
+  /* Shadow Presets */
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 10px 30px rgba(0, 0, 0, 0.08);
+  --shadow-lg: 0 20px 50px rgba(0, 0, 0, 0.12);
+  --shadow-xl: 0 30px 70px rgba(0, 0, 0, 0.18);
+  --shadow-glow: 0 0 20px rgba(240, 185, 11, 0.15);
+}
+
+/* Light Theme Variables */
+:root, [data-theme="light"] {
+  --bg-main: #f8fafc;
+  --bg-card: #ffffff;
+  --bg-card-hover: #f1f5f9;
+  --bg-navbar: rgba(255, 255, 255, 0.75);
+  --bg-sidebar: #f8fafc;
+  --bg-input: #f1f5f9;
+  --bg-input-focus: #ffffff;
+  
+  --border-color: #e2e8f0;
+  --border-color-hover: #cbd5e1;
+
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #94a3b8;
+
+  /* Brand and Accent Colors */
+  --color-primary: #3b82f6; 
+  --color-primary-hover: #2563eb;
+  --color-accent: #6366f1; 
+  
+  /* Status Colors */
+  --color-success: #10b981; 
+  --color-success-hover: #059669;
+  --color-success-bg: rgba(16, 185, 129, 0.08);
+  
+  --color-danger: #ef4444; 
+  --color-danger-hover: #dc2626;
+  --color-danger-bg: rgba(239, 68, 68, 0.08);
+
+  --color-warning: #f59e0b; 
+  --color-warning-hover: #d97706;
+  --color-warning-bg: rgba(245, 158, 11, 0.08);
+
+  --color-info: #06b6d4; 
+  
+  /* Layout Overlay */
+  --overlay-bg: rgba(15, 23, 42, 0.3);
+  --glass-bg: rgba(255, 255, 255, 0.75);
+  --glass-blur: blur(20px);
+  --glass-border: rgba(255, 255, 255, 0.6);
+
+  /* Custom Gradients */
+  --grad-hero: radial-gradient(circle at top right, rgba(59, 130, 246, 0.08), transparent 50%), radial-gradient(circle at bottom left, rgba(99, 102, 241, 0.08), transparent 50%);
+  --grad-gold: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+  --grad-premium: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 50%, #ec4899 100%);
+  --grad-glow: radial-gradient(800px circle at var(--mouse-x, 0px) var(--mouse-y, 0px), rgba(59, 130, 246, 0.06), transparent 40%);
+}
+
+/* Dark Theme Variables - Selector Toggle */
+[data-theme="dark"] {
+  --bg-main: #06080c; /* High premium dark space background */
+  --bg-card: #0d1117; /* Slate dark block */
+  --bg-card-hover: #161b22;
+  --bg-navbar: rgba(13, 17, 23, 0.75);
+  --bg-sidebar: #06080c;
+  --bg-input: #1f242c;
+  --bg-input-focus: #282f3a;
+
+  --border-color: #21262d;
+  --border-color-hover: #30363d;
+
+  --text-primary: #f0f6fc;
+  --text-secondary: #8b949e;
+  --text-muted: #484f58;
+
+  /* Brand and Accent Colors */
+  --color-primary: #58a6ff; 
+  --color-primary-hover: #79c0ff;
+  --color-accent: #bc8cff; 
+
+  /* Status Colors */
+  --color-success: #39d353; 
+  --color-success-hover: #26a641;
+  --color-success-bg: rgba(57, 211, 83, 0.12);
+
+  --color-danger: #ff7b72; 
+  --color-danger-hover: #f85149;
+  --color-danger-bg: rgba(255, 123, 114, 0.12);
+
+  --color-warning: #f0b90b; 
+  --color-warning-hover: #fcd535;
+  --color-warning-bg: rgba(240, 185, 11, 0.12);
+
+  --color-info: #58a6ff;
+
+  /* Layout Overlay */
+  --overlay-bg: rgba(0, 0, 0, 0.75);
+  --glass-bg: rgba(13, 17, 23, 0.7);
+  --glass-blur: blur(24px);
+  --glass-border: rgba(255, 255, 255, 0.08);
+
+  /* Custom Gradients */
+  --grad-hero: radial-gradient(circle at 80% 20%, rgba(240, 185, 11, 0.12), transparent 45%), radial-gradient(circle at 20% 80%, rgba(88, 166, 255, 0.1), transparent 50%);
+  --grad-gold: linear-gradient(135deg, #f0b90b 0%, #fcd535 100%);
+  --grad-premium: linear-gradient(135deg, #58a6ff 0%, #bc8cff 50%, #ff7b72 100%);
+  --grad-glow: radial-gradient(600px circle at var(--mouse-x, 0px) var(--mouse-y, 0px), rgba(240, 185, 11, 0.08), transparent 40%);
+}
+
+/* Dark Theme Variables - System Default Preference */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg-main: #06080c;
+    --bg-card: #0d1117;
+    --bg-card-hover: #161b22;
+    --bg-navbar: rgba(13, 17, 23, 0.75);
+    --bg-sidebar: #06080c;
+    --bg-input: #1f242c;
+    --bg-input-focus: #282f3a;
+
+    --border-color: #21262d;
+    --border-color-hover: #30363d;
+
+    --text-primary: #f0f6fc;
+    --text-secondary: #8b949e;
+    --text-muted: #484f58;
+
+    /* Brand and Accent Colors */
+    --color-primary: #58a6ff;
+    --color-primary-hover: #79c0ff;
+    --color-accent: #bc8cff;
+
+    /* Status Colors */
+    --color-success: #39d353;
+    --color-success-hover: #26a641;
+    --color-success-bg: rgba(57, 211, 83, 0.12);
+
+    --color-danger: #ff7b72;
+    --color-danger-hover: #f85149;
+    --color-danger-bg: rgba(255, 123, 114, 0.12);
+
+    --color-warning: #f0b90b;
+    --color-warning-hover: #fcd535;
+    --color-warning-bg: rgba(240, 185, 11, 0.12);
+
+    --color-info: #58a6ff;
+
+    /* Layout Overlay */
+    --overlay-bg: rgba(0, 0, 0, 0.75);
+    --glass-bg: rgba(13, 17, 23, 0.7);
+    --glass-blur: blur(24px);
+    --glass-border: rgba(255, 255, 255, 0.08);
+
+    /* Custom Gradients */
+    --grad-hero: radial-gradient(circle at 80% 20%, rgba(240, 185, 11, 0.12), transparent 45%), radial-gradient(circle at 20% 80%, rgba(88, 166, 255, 0.1), transparent 50%);
+    --grad-gold: linear-gradient(135deg, #f0b90b 0%, #fcd535 100%);
+    --grad-premium: linear-gradient(135deg, #58a6ff 0%, #bc8cff 50%, #ff7b72 100%);
+    --grad-glow: radial-gradient(600px circle at var(--mouse-x, 0px) var(--mouse-y, 0px), rgba(240, 185, 11, 0.08), transparent 40%);
+  }
+}

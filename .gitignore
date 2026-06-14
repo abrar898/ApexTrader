@@ -39,3 +39,17 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+/src/generated/prisma
+
+.vercel
+
+# local sqlite db
+dev.db
+*.db
+*.db-journal
+*.db-shm
+*.db-wal
+
+# scratch directory
+/scratch
